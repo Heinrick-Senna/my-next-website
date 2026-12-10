@@ -5,8 +5,7 @@ import { useContext, useState } from "react";
 import { CiDark } from "react-icons/ci";
 import { TfiShine } from "react-icons/tfi";
 import './ThemeChanger.css';
-import { IoClose } from "react-icons/io5";
-import { MonitorCheck, MonitorIcon, MonitorOffIcon } from "lucide-react";
+import { MonitorIcon } from "lucide-react";
 
 export default function ThemeChanger() {
     const { themeState, setThemeState } = useContext(ThemeContext);
@@ -18,7 +17,7 @@ export default function ThemeChanger() {
     const mouseClickHandler = (e: any) => setThemeState(e.currentTarget.className as ThemeState);
 
     return (
-        <div className={`absolute top-5 left-5 flex z-[2] cursor-pointer ThemeList ${themeState} ${hover ? hover + '-hover' : ''}`} >
+        <div className={`relative flex h-fit w-fit cursor-pointer ThemeList ${themeState} ${hover ? hover + '-hover' : ''}`} >
             <button
                 className="light"
                 style={{ paddingRight: gap }}

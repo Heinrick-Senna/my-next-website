@@ -128,3 +128,6 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Rascunhos e pendências do portfólio (contêm detalhes internos)
+/docs/

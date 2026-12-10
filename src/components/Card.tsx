@@ -1,50 +1,52 @@
 import { ReactElement } from "react";
+import Image from "next/image";
 
 export interface IProjectCard {
-    name: string;
-    projectType: 'Frontend' | 'Backend' | 'Fullstack';
-    description: ReactElement;
-    thumbnail_black: string;
-    thumbnail_white: string;
-    projectTags: string[];
+  name: string;
+  projectType: "Frontend" | "Backend" | "Fullstack";
+  description: ReactElement;
+  thumbnail_black: string;
+  thumbnail_white: string;
+  projectTags: string[];
 }
 
-export default function Card({ data }: { data: IProjectCard }) {
-    return (
-        <>
+const THUMB_SIZES = "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw";
 
-            <div className="absolute flex flex-wrap justify-between items-center top-0 translate-y-[calc(-100%-.75rem)] w-full title-span">
-                <span className="font-extrabold text-xl h-fit">{data.name}</span>
-                <span className="p-2 rounded-md font-bold border-2 border-current">{data.projectType}</span>
-            </div>
+export default function Card({ data, onClick }: { data: IProjectCard; onClick?: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="group relative flex flex-col gap-1 w-full text-left cursor-pointer transition-transform duration-300 hover:z-20 hover:scale-[1.15] focus-visible:z-20 focus-visible:scale-[1.15]"
+    >
+      <span className="font-extrabold text-xl title-span">{data.name}</span>
 
-            <div
-                className="thumb-white border-current border-2 absolute w-full h-full left-0 top-0 z-[-1] transition-all duration-[400ms] rounded-md"
-                aria-label={`Project thumbnail for ${data.name}`}
-                style={{
-                    backgroundImage: `url(${data.thumbnail_white})`,
-                    backgroundRepeat: 'no-repeat',
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center',
-                }}
-            />
-            <div
-                className="thumb-black border-current border-2 absolute w-full h-full left-0 top-0 z-[-1] transition-all duration-[400ms] rounded-md"
-                aria-label={`Project thumbnail for ${data.name}`}
-                style={{
-                    backgroundImage: `url(${data.thumbnail_black})`,
-                    backgroundRepeat: 'no-repeat',
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center',
-                }}
-            />
+      {/* Moldura com a proporção original das thumbnails (1400x352) */}
+      <div className="relative w-full aspect-[1400/352] overflow-hidden rounded-md border-2 border-current bg-background">
+        <Image
+          src={data.thumbnail_white}
+          fill
+          sizes={THUMB_SIZES}
+          className="thumb-white object-cover"
+          alt={`Project thumbnail for ${data.name}`}
+        />
+        <Image
+          src={data.thumbnail_black}
+          fill
+          sizes={THUMB_SIZES}
+          className="thumb-black object-cover transition-opacity duration-[400ms]"
+          alt={`Project thumbnail for ${data.name}`}
+        />
 
-            <div className="flex flex-wrap gap-4 text-xs font-bold h-auto items-start p-4">
-                {
-                    data.projectTags.slice(0, 4).map((tag, i) => <span key={i} className="bg-foreground text-background p-2 rounded-md">{tag}</span>)
-                }
-            </div>
-
-        </>
-    )
+        {/* Tags: aparecem apenas no hover/foco */}
+        <div className="absolute inset-0 flex flex-wrap content-end gap-2 p-2 text-xs font-bold bg-gradient-to-t from-black/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+          {data.projectTags.slice(0, 4).map((tag, i) => (
+            <span key={i} className="bg-foreground text-background px-2 py-1 rounded-md">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    </button>
+  );
 }

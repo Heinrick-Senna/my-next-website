@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import MenuList from "./MenuList";
@@ -7,21 +7,19 @@ import SocialLinks from "./SocialLinks";
 import ThemeChanger from "./ThemeChanger";
 
 export function Layout({ children }: { children: React.ReactNode }) {
-    return (
-        <ThemeProvider>
-            <body>
-                <ThemeChanger />
-                <RainEffect />
-                <div className="relative grid grid-rows-[1fr_auto] items-center justify-items-center min-h-screen p-12 md:p-8">
-                    <main className="lg:absolute flex flex-col gap-8 items-center sm:items-start z-10 mb-12 lg:mb-0 max-w-[calc(100%-2rem)] md:max-w-[50vw]">
-                        {children}
-                    </main>
-                    <footer className="flex sm:gap-20 gap-6 flex-wrap items-center justify-center self-end relative z-10">
-                        <MenuList />
-                        <SocialLinks />
-                    </footer>
-                </div>
-            </body>
-        </ThemeProvider>
-    )
+  return (
+    <ThemeProvider>
+      <body className="flex flex-col items-center w-full justify-center ">
+        <RainEffect />
+        <div className="relative z-10 grid justify-between items-center gap-8 py-8 px-12 md:grid-cols-[auto_auto_auto] md:grid-rows-1">
+          <ThemeChanger />
+          <MenuList />
+          <SocialLinks />
+        </div>
+        <main className="relative flex flex-col gap-8 items-start md:items-center z-10 w-full px-4 md:px-6 lg:px-10 pb-16">
+          {children}
+        </main>
+      </body>
+    </ThemeProvider>
+  );
 }

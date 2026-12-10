@@ -7,7 +7,7 @@ const listItem = `cursor-pointer flex flex-col items-center`;
 
 export default function SocialLinks() {
     return (
-        <ul className="flex flex-row justify-center flex-wrap gap-5 md:gap-8 group select-none">
+        <ul className="flex flex-row justify-center flex-wrap gap-5 md:gap-8 group select-none w-fit">
             <li className="group-hover:blur-sm hover:!blur-none hover:scale-125 transition">
                 <a target="__blank" href="mailto:marcelohz198@gmail.com" className={listItem} >
                     <span>Gmail</span>

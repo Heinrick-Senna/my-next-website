@@ -35,11 +35,12 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     if (themeState !== 'system') {
       window.localStorage.setItem('theme', themeState);
-      document.body.setAttribute('class', themeState);
+      document.body.classList.remove('light', 'dark');
+      document.body.classList.add(themeState);
       setTheme(themeState);
     } else {
       window.localStorage.removeItem('theme');
-      document.body.removeAttribute('class');
+      document.body.classList.remove('light', 'dark');
       setTheme(mediaQuery.matches ? 'dark' : 'light');
     }
 

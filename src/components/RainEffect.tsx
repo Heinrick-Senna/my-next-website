@@ -162,6 +162,7 @@ export default function RainEffect() {
       ref={canvasRef}
       style={{
         zIndex: 1,
+        pointerEvents: 'none',
         position: 'absolute',
         top: '0',
         left: '0',
