@@ -1,7 +1,12 @@
 export default function Home() {
   return (
-    <h1 className='relative select-none w-max text-[5rem]/[3rem] sm:text-[8rem]/[4.5rem] dissipate-animation'>
-      Marcelo H R Senna
-    </h1>
+    <div className='flex flex-col items-center gap-6 self-center my-auto text-center select-none title-shadow'>
+      <h1 className='text-[5rem]/[4rem] sm:text-[8rem]/[6rem] dissipate-animation'>
+        Marcelo H R Senna
+      </h1>
+      <p className='max-w-xl text-base sm:text-xl font-semibold about-in'>
+        Desenvolvedor de software que faz sistemas conversarem.
+      </p>
+    </div>
   );
 }

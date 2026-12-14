@@ -59,6 +59,11 @@ body {
   transform: translateY(-8%);
 }
 
+/* Sombra deslocada, na cor do texto */
+.title-shadow {
+  filter: drop-shadow(6px 6px 0 rgba(var(--foreground), 0.25));
+}
+
 .about-in {
   opacity: 0;
   animation: fadeIn 700ms 400ms ease 1 forwards;

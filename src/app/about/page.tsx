@@ -21,18 +21,16 @@ export default function About() {
             </h2>
             <div className={`flex flex-col gap-5 about-in text-xl indent-4 ${slabo27px.className}`}>
                 <p>
-                    Me chamo Marcelo e sou um programador 👨‍💻, tenho 23 anos e estou envolvido na área da tecnologia desde os 15, 3 como entusiasta e apaixonado,
-                    e depois mais 5 anos como profissional bastante requisitado na área.
+                    Me chamo Marcelo e sou desenvolvedor de software. Me envolvi com tecnologia aos 15 anos, como entusiasta, e desde 2021 faço disso profissão, com foco em backend e integrações usando principalmente, mas não somente, Node.js, NestJS e TypeScript.
                 </p>
                 <p>
-                    Meu objetivo é ampliar meu conhecimento e alcançar um cargo de plena liderança,
-                    eu gostaria muito de ser reconhecido na comunidade de programação.
-                    Sobre as minhas habilidades técnicas, posso dizer que são bem versáteis e abrangem muitas frentes quando se trata de desenvolvimento, 
-                    mas uma das minhas habilidades mais úteis e importantes é a comunicação limpa e transparente. 
+                    No Grupo PLL, crio e mantenho as APIs que ligam o ERP, o BPO de sinistros, seguradoras parceiras e o WhatsApp oficial da Meta. Também criei um servidor MCP que leva assistentes de IA aos sistemas internos.
                 </p>
                 <p>
-                    Desenvolvedor FullStack com linguagem principal sendo NodeJS (NestJS, Javascript, React e NextJS).
-                    Atualmente estou estudando Cloud Computing e pretendo aprender mais ainda sobre arquitetura e processos. 
+                    Na Webstore, plataforma de e-commerce, construí o editor visual em que os lojistas montam a própria loja arrastando blocos, a CLI de temas e o micro-frontend usados por outros devs e integrações com meios de pagamento, marketplaces e plataformas de logística. No front, trabalho com React e Next.js.
+                </p>
+                <p>
+                    Atualmente estudo computação em nuvem, arquitetura e processos. Meu objetivo é chegar a uma posição de liderança e ser reconhecido na comunidade de programação.
                 </p>
             </div >
         </>

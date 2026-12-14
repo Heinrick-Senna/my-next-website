@@ -11,7 +11,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <body className="flex min-h-screen w-full flex-col items-center">
         <RainEffect />
         <Header />
-        <main className="relative flex flex-col gap-8 items-start md:items-center z-10 w-full px-4 md:px-6 lg:px-10 pt-8 pb-16">
+        <main className="relative flex flex-1 flex-col gap-8 items-start md:items-center z-10 w-full px-4 md:px-6 lg:px-10 pt-8 pb-16">
           {children}
         </main>
         <Footer />
