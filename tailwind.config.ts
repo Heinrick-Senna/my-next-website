@@ -9,10 +9,13 @@ export default {
 
   theme: {
     extend: {
+      fontFamily: {
+        display: ["var(--font-kaigo)", "serif"],
+      },
       colors: {
-        background: "rgb(var(--background))",
+        background: "rgba(var(--background), <alpha-value>)",
         backgroundOpacity: "rgba(var(--background))",
-        foreground: "rgb(var(--foreground))",
+        foreground: "rgba(var(--foreground), <alpha-value>)",
         foregroundOpacity: "rgba(var(--foreground))",
       },
     },

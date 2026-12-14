@@ -511,7 +511,7 @@ export default function Portfolio() {
 
           return (
             <section key={section} className="flex flex-col gap-3">
-              <h2 className="text-3xl font-extrabold border-b-2 border-current pb-2">{section}</h2>
+              <h2 className="text-[3.375rem]/10 border-b-2 border-current pb-2">{section}</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
                 {sectionProjects.map((project) => (
                   <Card

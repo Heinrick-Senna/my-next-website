@@ -13,7 +13,7 @@ const slabo27px = Slabo_27px({
 export default function About() {
     return (
         <>
-            <h2 className="flex justify-between items-center w-full text-3xl sm:text-2xl font-medium dissipate-animation">
+            <h2 className="flex justify-between items-center w-full text-[2.5rem]/9 sm:text-[3.375rem]/10 dissipate-animation">
                 Marcelo H R Senna - Desenvolvedor de software
                 <Link href={'/'} className="cursor-pointer">
                     <IoClose size={24} />

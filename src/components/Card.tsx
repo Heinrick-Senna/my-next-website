@@ -1,5 +1,6 @@
 import { ReactElement } from "react";
 import Image from "next/image";
+import WetGlass from "./WetGlass";
 
 export interface IProjectCard {
   name: string;
@@ -37,6 +38,8 @@ export default function Card({ data, onClick }: { data: IProjectCard; onClick?: 
           className="thumb-black object-cover transition-opacity duration-[400ms]"
           alt={`Project thumbnail for ${data.name}`}
         />
+
+        <WetGlass />
 
         {/* Tags: aparecem apenas no hover/foco */}
         <div className="absolute inset-0 flex flex-wrap content-end gap-2 p-2 text-xs font-bold bg-gradient-to-t from-black/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
