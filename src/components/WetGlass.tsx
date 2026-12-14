@@ -47,6 +47,8 @@ const MAX_SIZE = 11;
 const SHAPE_POINTS = 28;
 const LENS = 0.78; // menor que 1 = amplia de leve o que está embaixo da gota
 const ABSORB_TIME = 0.18; // segundos para uma gota ser engolida por outra
+const HOVER_SCALE = 1.15; // zoom do card em Card.tsx: o canvas já nasce com essa folga
+const POINTER_REACH = 14; // distância, além do raio, em que o cursor solta uma gota
 
 const random = (min: number, max: number) => min + Math.random() * (max - min);
 
@@ -266,6 +268,21 @@ export default function WetGlass() {
       addBead(position * width, r * random(0.9, 2), r);
     };
 
+    /** Passar o cursor perto de uma gota parada faz ela escorrer. */
+    const nudge = (event: PointerEvent) => {
+      if (reducedMotion.matches) return;
+      const rect = frame.getBoundingClientRect();
+      // O card pode estar ampliado: converte para as medidas do canvas
+      const x = ((event.clientX - rect.left) / rect.width) * width;
+      const y = ((event.clientY - rect.top) / rect.height) * height;
+      beads = beads.filter((bead) => {
+        if (Math.hypot(bead.x - x, bead.y - y) > bead.r + POINTER_REACH) return true;
+        shake(bead, 0.2);
+        startRunning(bead);
+        return false;
+      });
+    };
+
     const drip = (x: number) => {
       const rect = frame.getBoundingClientRect();
       pendingDrips.push({ x: rect.left + (x / width) * rect.width, y: rect.bottom });
@@ -372,7 +389,8 @@ export default function WetGlass() {
     const resizeObserver = new ResizeObserver(() => {
       width = frame.clientWidth;
       height = frame.clientHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const zoom = window.matchMedia("(hover: hover)").matches ? HOVER_SCALE : 1;
+      dpr = Math.min(window.devicePixelRatio || 1, 2) * zoom;
       [canvas, scene].forEach((c) => {
         c.width = Math.round(width * dpr);
         c.height = Math.round(height * dpr);
@@ -399,6 +417,7 @@ export default function WetGlass() {
     resizeObserver.observe(frame);
     intersectionObserver.observe(frame);
     frame.addEventListener("load", refresh, true); // "load" não borbulha: precisa de capture
+    frame.addEventListener("pointermove", nudge);
 
     return () => {
       cancelAnimationFrame(raf);
@@ -406,6 +425,7 @@ export default function WetGlass() {
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       frame.removeEventListener("load", refresh, true);
+      frame.removeEventListener("pointermove", nudge);
     };
   }, []);
 

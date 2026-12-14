@@ -37,6 +37,10 @@ body .thumb-black {
   }
 }
 
+body.dark .thumb-black {
+  opacity: 0;
+}
+
 body.dark {
   --background: 10, 10, 10;
   --foreground: 237, 237, 237;

@@ -5,6 +5,14 @@ import React, { useContext, useEffect, useLayoutEffect, useRef, useState } from 
 import { pendingDrips, pickVisibleTarget, RainTarget, rainTargets } from "./rain";
 
 const TARGETED_SHARE = 0.7; // parte da chuva que mira nos cards visíveis
+const RAIN_SIZE = 100;
+// Com "menos movimento" ligado no sistema, a chuva fica bem leve: poucas gotas, lentas e sem respingo
+const CALM_RAIN_SIZE = 25;
+const CALM_PACE = 0.4;
+const FRAME_MS = 1000 / 60; // as velocidades são por quadro a 60 Hz
+const MAX_CANVAS_PIXELS = 16_000_000; // limite de área de canvas em alguns celulares
+
+const prefersCalm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 interface Drop {
   x: number;
@@ -91,7 +99,7 @@ export default function RainEffect() {
   }, [theme]);
 
   useEffect(() => {
-    if (raining) insertAllDrops(0, 100 - drops.current.length);
+    if (raining) insertAllDrops(0, (prefersCalm() ? CALM_RAIN_SIZE : RAIN_SIZE) - drops.current.length);
   }, [raining]);
 
   useEffect(() => {
@@ -101,10 +109,23 @@ export default function RainEffect() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    canvas.width = width;
-    canvas.height = height;
+    // Em tela de toque o canvas fica em 1x: o da página inteira em alta densidade derruba os quadros
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    const dpr = Math.min(
+      touch ? 1 : window.devicePixelRatio || 1,
+      2,
+      Math.sqrt(MAX_CANVAS_PIXELS / Math.max(width * height, 1)),
+    );
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const calm = prefersCalm();
 
     const createSplash = (x: number, y: number) => {
+      if (calm) return;
       for (let i = 0; i < 5; i++) {
         splashes.current.push({
           x,
@@ -118,7 +139,7 @@ export default function RainEffect() {
     };
 
     const drawRainDrops = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, width, height);
 
       // Desenhar gotas de chuva
       drops.current.forEach((drop) => {
@@ -140,7 +161,7 @@ export default function RainEffect() {
       });
     };
 
-    const updateRainDrops = () => {
+    const updateRainDrops = (step: number) => {
       const canvasRect = canvas.getBoundingClientRect();
       const targetRects = new Map([...rainTargets].map((t) => [t, t.el.getBoundingClientRect()]));
 
@@ -155,13 +176,13 @@ export default function RainEffect() {
           drip: true,
         });
       });
-      drops.current = drops.current.filter((d) => !d.drip || (d.alpha > 0 && d.y < canvas.height));
+      drops.current = drops.current.filter((d) => !d.drip || (d.alpha > 0 && d.y < height));
 
       drops.current.forEach((drop, i) => {
-        drop.y += drop.speed;
+        drop.y += drop.speed * step;
         if (drop.drip) {
-          drop.speed += 0.08;
-          drop.alpha -= 0.012;
+          drop.speed += 0.08 * step;
+          drop.alpha -= 0.012 * step;
           return;
         }
 
@@ -175,20 +196,20 @@ export default function RainEffect() {
           return;
         }
 
-        if (drop.y > canvas.height) {
+        if (drop.y > height) {
           if (!raining) drops.current.splice(i, 1);
-          createSplash(drop.x, canvas.height);
+          createSplash(drop.x, height);
           aimDrop(drop);
         }
       });
     };
 
-    const updateSplashes = () => {
+    const updateSplashes = (step: number) => {
       splashes.current.forEach((splash, index) => {
-        splash.x += splash.velocityX;
-        splash.y += splash.velocityY;
-        splash.alpha -= 0.012; // Gradualmente desaparecer
-        splash.size -= 0.025; // Gradualmente diminuir
+        splash.x += splash.velocityX * step;
+        splash.y += splash.velocityY * step;
+        splash.alpha -= 0.012 * step; // Gradualmente desaparecer
+        splash.size -= 0.025 * step; // Gradualmente diminuir
 
         // Remover partículas que desapareceram
         if (splash.alpha <= 0 || splash.size <= 0) {
@@ -197,16 +218,20 @@ export default function RainEffect() {
       });
     };
 
-    const animate = () => {
+    let last = performance.now();
+    const animate = (now: number) => {
+      // Quantos quadros de 60 Hz se passaram, com teto para a volta de uma aba parada
+      const step = Math.min(Math.max(now - last, 0), 50) / FRAME_MS;
+      last = now;
       if (!paused) {
-        updateRainDrops();
-        updateSplashes();
+        updateRainDrops(step * (calm ? CALM_PACE : 1));
+        updateSplashes(step);
       }
       drawRainDrops();
       animationFrameRef.current = requestAnimationFrame(animate);
     };
 
-    animate();
+    animationFrameRef.current = requestAnimationFrame(animate);
 
     return () => {
       if (animationFrameRef.current) {
