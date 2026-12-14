@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  h1, h2, h3, .font-display {
+    font-family: var(--font-kaigo), serif;
+    /* A fonte tem um peso só: evita negrito falso do navegador */
+    font-synthesis: none;
+    letter-spacing: 0.02em;
+  }
+}
+
 html {
   overflow-x: hidden;
 }
