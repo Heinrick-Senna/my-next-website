@@ -22,7 +22,7 @@ export default function CardDialog({ selectedProject, setSelectedProject }: IDia
                 open={!!selectedProject}
                 onOpenChange={(open) => !open && setSelectedProject(null)}
             >
-                <DialogContent className="max-w-xs sm:max-w-screen-xl max-h-[80vh] overflow-auto dialog-content-animated">
+                <DialogContent className="w-[calc(100%-3rem)] sm:w-[calc(100%-4rem)] max-w-screen-xl max-h-[80vh] overflow-auto dialog-content-animated">
                     <DialogHeader className="flex flex-col gap-2">
                         <DialogTitle className="tracking-[0.06em] text-[2.5rem]/9">{selectedProject?.name} - {selectedProject?.projectType}</DialogTitle>
                         <div className="flex flex-wrap gap-2">
