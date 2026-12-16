@@ -7,7 +7,8 @@ import { usePathname } from 'next/navigation';
 const LINKS = [
     { href: '/about', label: 'Sobre' },
     { href: '/portfolio', label: 'Portfolio' },
-    { href: '/blog', label: 'Blog' },
+    // Blog fora do menu por enquanto; descomentar quando a página tiver conteúdo
+    // { href: '/blog', label: 'Blog' },
 ];
 
 export default function MenuList() {

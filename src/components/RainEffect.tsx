@@ -20,7 +20,6 @@ interface Drop {
   speed: number;
   length: number;
   alpha: number;
-  disabled: boolean;
   target?: RainTarget | null; // onde a gota vai bater; sem alvo, cai até o rodapé
   drip?: boolean; // pingo que caiu de um card: some no caminho e não renasce
 }
@@ -50,57 +49,56 @@ function useWindowSize() {
   return size;
 }
 
+/** Sorteia o destino da gota e a posiciona no começo do caminho até ele. */
+function aimDrop(drop: Drop, canvas: HTMLCanvasElement | null) {
+  drop.target = Math.random() < TARGETED_SHARE ? pickVisibleTarget() : null;
+  // As mais rápidas são mais compridas, como se estivessem mais perto
+  const depth = Math.random() ** 1.5;
+  drop.speed = 1.8 + depth * 5 + Math.random() * 0.6;
+  drop.length = 10 + depth * 18 + Math.random() * 4;
+  drop.x = Math.random() * window.innerWidth;
+  drop.y = -drop.length;
+  if (!drop.target || !canvas) return;
+
+  const canvasRect = canvas.getBoundingClientRect();
+  const rect = drop.target.el.getBoundingClientRect();
+  drop.x = rect.left - canvasRect.left + Math.random() * rect.width;
+  // Nasce logo acima da área visível, para não demorar a chegar com a página rolada
+  drop.y = Math.max(0, -canvasRect.top) - drop.length - Math.random() * 100;
+}
+
+/** Cria as gotas aos poucos, para não caírem todas juntas. */
+function insertDrops(drops: React.MutableRefObject<Drop[]>, canvas: HTMLCanvasElement | null, i: number, rainSize: number) {
+  const drop: Drop = {
+    x: 0,
+    y: 0,
+    alpha: Math.random() * 1,
+    speed: Math.random() * 2 + 2,
+    length: Math.random() * 20 + 10
+  };
+  aimDrop(drop, canvas);
+  drops.current.push(drop); // a lista é trocada a cada quadro: sempre pelo ref
+
+  if (i < rainSize) setTimeout(() => insertDrops(drops, canvas, i + 1, rainSize), Math.random() * 200);
+}
+
 export default function RainEffect() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [paused] = useState(false);
   const drops = useRef<Drop[]>([]);
   const splashes = useRef<SplashParticle[]>([]);
   const animationFrameRef = useRef<number | null>(null);
   const { theme } = useContext(ThemeContext);
   const [rainColor, setRainColor] = useState<string>(theme == 'dark' ? '255, 255, 255' : '0, 0, 0');
-  const [raining, setRaining] = useState<boolean>(true);
   const [width, height] = useWindowSize();
-
-  /** Sorteia o destino da gota e a posiciona no começo do caminho até ele. */
-  const aimDrop = (drop: Drop) => {
-    drop.target = Math.random() < TARGETED_SHARE ? pickVisibleTarget() : null;
-    // As mais rápidas são mais compridas, como se estivessem mais perto
-    const depth = Math.random() ** 1.5;
-    drop.speed = 1.8 + depth * 5 + Math.random() * 0.6;
-    drop.length = 10 + depth * 18 + Math.random() * 4;
-    drop.x = Math.random() * window.innerWidth;
-    drop.y = -drop.length;
-    if (!drop.target || !canvasRef.current) return;
-
-    const canvasRect = canvasRef.current.getBoundingClientRect();
-    const rect = drop.target.el.getBoundingClientRect();
-    drop.x = rect.left - canvasRect.left + Math.random() * rect.width;
-    // Nasce logo acima da área visível, para não demorar a chegar com a página rolada
-    drop.y = Math.max(0, -canvasRect.top) - drop.length - Math.random() * 100;
-  };
-
-  const insertAllDrops = (i: number, rainSize: number) => {
-    const drop: Drop = {
-      x: 0,
-      y: 0,
-      alpha: Math.random() * 1,
-      speed: Math.random() * 2 + 2,
-      length: Math.random() * 20 + 10,
-      disabled: !raining
-    };
-    aimDrop(drop);
-    drops.current.push(drop);
-
-    if (i < rainSize) setTimeout(() => insertAllDrops(i + 1, rainSize), Math.random() * 200);
-  }
 
   useEffect(() => {
     setRainColor(theme == 'dark' ? '255, 255, 255' : '0, 0, 0')
   }, [theme]);
 
   useEffect(() => {
-    if (raining) insertAllDrops(0, (prefersCalm() ? CALM_RAIN_SIZE : RAIN_SIZE) - drops.current.length);
-  }, [raining]);
+    const rainSize = prefersCalm() ? CALM_RAIN_SIZE : RAIN_SIZE;
+    insertDrops(drops, canvasRef.current, 0, rainSize - drops.current.length);
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -143,7 +141,6 @@ export default function RainEffect() {
 
       // Desenhar gotas de chuva
       drops.current.forEach((drop) => {
-        if (drop.disabled) return;
         ctx.beginPath();
         ctx.moveTo(drop.x, drop.y);
         ctx.lineTo(drop.x, drop.y + drop.length);
@@ -172,13 +169,12 @@ export default function RainEffect() {
           speed: 2,
           length: 8,
           alpha: 0.8,
-          disabled: false,
           drip: true,
         });
       });
       drops.current = drops.current.filter((d) => !d.drip || (d.alpha > 0 && d.y < height));
 
-      drops.current.forEach((drop, i) => {
+      drops.current.forEach((drop) => {
         drop.y += drop.speed * step;
         if (drop.drip) {
           drop.speed += 0.08 * step;
@@ -192,14 +188,13 @@ export default function RainEffect() {
           if (drop.y + drop.length < impactY) return;
           createSplash(drop.x, impactY);
           drop.target.hit((drop.x - (rect.left - canvasRect.left)) / rect.width);
-          aimDrop(drop);
+          aimDrop(drop, canvas);
           return;
         }
 
         if (drop.y > height) {
-          if (!raining) drops.current.splice(i, 1);
           createSplash(drop.x, height);
-          aimDrop(drop);
+          aimDrop(drop, canvas);
         }
       });
     };
@@ -223,10 +218,8 @@ export default function RainEffect() {
       // Quantos quadros de 60 Hz se passaram, com teto para a volta de uma aba parada
       const step = Math.min(Math.max(now - last, 0), 50) / FRAME_MS;
       last = now;
-      if (!paused) {
-        updateRainDrops(step * (calm ? CALM_PACE : 1));
-        updateSplashes(step);
-      }
+      updateRainDrops(step * (calm ? CALM_PACE : 1));
+      updateSplashes(step);
       drawRainDrops();
       animationFrameRef.current = requestAnimationFrame(animate);
     };
@@ -238,7 +231,7 @@ export default function RainEffect() {
         cancelAnimationFrame(animationFrameRef.current);
       }
     };
-  }, [paused, rainColor, width, height]);
+  }, [rainColor, width, height]);
 
   return (
     <canvas

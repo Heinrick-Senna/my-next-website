@@ -8,8 +8,8 @@ const projects: IProjectCard[] = [
   {
     name: "Integração de ERP para BPO",
     projectType: "Backend",
-    thumbnail_white: "/PLLBlack.png",
-    thumbnail_black: "/PLLWhite.jpg",
+    thumbnail_white: "/thumbnails/pll-dark.png",
+    thumbnail_black: "/thumbnails/pll-light.jpg",
     description: (
       <>
         <p>
@@ -52,11 +52,10 @@ const projects: IProjectCard[] = [
     projectTags: ["Node.js", "NestJS", "MySQL", "Docker"],
   },
   {
-    name: "Integração OS B2B",
+    name: "Integrações de Ordens de Serviço BPO-B2B",
     projectType: "Backend",
-    // TODO: thumbnail própria (1400x352). Usando a da PLL provisoriamente.
-    thumbnail_white: "/PLLBlack.png",
-    thumbnail_black: "/PLLWhite.jpg",
+    thumbnail_white: "/thumbnails/integracoes-os-dark.webp",
+    thumbnail_black: "/thumbnails/integracoes-os-light.webp",
     description: (
       <>
         <p>
@@ -90,8 +89,8 @@ const projects: IProjectCard[] = [
   {
     name: "Viral Analytics PLL Music",
     projectType: "Fullstack",
-    thumbnail_white: "/PLLTikTokBlack.webp",
-    thumbnail_black: "/PLLTikTokWhite.webp",
+    thumbnail_white: "/thumbnails/pll-tiktok-dark.webp",
+    thumbnail_black: "/thumbnails/pll-tiktok-light.webp",
     description: (
       <>
         <p>
@@ -128,8 +127,8 @@ const projects: IProjectCard[] = [
   {
     name: "Meta Cloud API PLL",
     projectType: "Backend",
-    thumbnail_black: "/PLLMetaWhite.webp",
-    thumbnail_white: "/PLLMetaBlack.webp",
+    thumbnail_black: "/thumbnails/pll-meta-light.webp",
+    thumbnail_white: "/thumbnails/pll-meta-dark.webp",
     description: (
       <>
         <p>
@@ -166,9 +165,8 @@ const projects: IProjectCard[] = [
   {
     name: "Meta Cloud API Webstore",
     projectType: "Backend",
-    // TODO: thumbnail própria (1400x352). Usando a da Meta Cloud API PLL provisoriamente.
-    thumbnail_black: "/PLLMetaWhite.webp",
-    thumbnail_white: "/PLLMetaBlack.webp",
+    thumbnail_black: "/thumbnails/webstore-meta-light.webp",
+    thumbnail_white: "/thumbnails/webstore-meta-dark.webp",
     description: (
       <>
         <p>
@@ -205,9 +203,8 @@ const projects: IProjectCard[] = [
   {
     name: "MCP PLL",
     projectType: "Backend",
-    // TODO: thumbnail própria (1400x352). Usando a da PLL provisoriamente.
-    thumbnail_white: "/PLLBlack.png",
-    thumbnail_black: "/PLLWhite.jpg",
+    thumbnail_white: "/thumbnails/mcp-pll-dark.webp",
+    thumbnail_black: "/thumbnails/mcp-pll-light.webp",
     description: (
       <>
         <p>
@@ -244,8 +241,8 @@ const projects: IProjectCard[] = [
   {
     name: "Payment Gateway Webstore",
     projectType: "Backend",
-    thumbnail_white: "/WebstoreBlack.jpg",
-    thumbnail_black: "/WebstoreWhite.jpg",
+    thumbnail_white: "/thumbnails/payment-gateway-dark.webp",
+    thumbnail_black: "/thumbnails/payment-gateway-light.webp",
     description: (
       <>
         <p>
@@ -282,9 +279,8 @@ const projects: IProjectCard[] = [
   {
     name: "Scraping Precificação",
     projectType: "Backend",
-    // TODO: thumbnail própria (1400x352). Usando a da PLL provisoriamente.
-    thumbnail_white: "/PLLBlack.png",
-    thumbnail_black: "/PLLWhite.jpg",
+    thumbnail_white: "/thumbnails/scraping-pll-dark.webp",
+    thumbnail_black: "/thumbnails/scraping-pll-light.webp",
     description: (
       <>
         <p>
@@ -310,9 +306,8 @@ const projects: IProjectCard[] = [
   {
     name: "Deal Copilot Integrations",
     projectType: "Fullstack",
-    // TODO: thumbnail própria (1400x352). Usando a do site provisoriamente.
-    thumbnail_black: "/NextWhite.webp",
-    thumbnail_white: "/NextBlack.webp",
+    thumbnail_black: "/thumbnails/deal-copilot-light.webp",
+    thumbnail_white: "/thumbnails/deal-copilot-dark.webp",
     description: (
       <>
         <p>
@@ -350,8 +345,8 @@ const projects: IProjectCard[] = [
   {
     name: "Meu Website Pessoal",
     projectType: "Frontend",
-    thumbnail_black: "/NextWhite.webp",
-    thumbnail_white: "/NextBlack.webp",
+    thumbnail_black: "/thumbnails/next-light.webp",
+    thumbnail_white: "/thumbnails/next-dark.webp",
     description: (
       <>
         <p>
@@ -384,8 +379,8 @@ const projects: IProjectCard[] = [
   {
     name: "Micro-Frontend Theme",
     projectType: "Frontend",
-    thumbnail_white: "/WebstoreBlack.jpg",
-    thumbnail_black: "/WebstoreWhite.jpg",
+    thumbnail_white: "/thumbnails/micro-frontend-dark.webp",
+    thumbnail_black: "/thumbnails/micro-frontend-light.webp",
     description: (
       <>
         <p>
@@ -422,9 +417,8 @@ const projects: IProjectCard[] = [
   {
     name: "Editor Drag & Drop Webstore",
     projectType: "Frontend",
-    // TODO: thumbnail própria (1400x352). Usando a da Webstore provisoriamente.
-    thumbnail_white: "/WebstoreBlack.jpg",
-    thumbnail_black: "/WebstoreWhite.jpg",
+    thumbnail_white: "/thumbnails/editor-dnd-dark.webp",
+    thumbnail_black: "/thumbnails/editor-dnd-light.webp",
     description: (
       <>
         <p>
@@ -462,9 +456,8 @@ const projects: IProjectCard[] = [
   {
     name: "Integração TikTok Shop",
     projectType: "Backend",
-    // TODO: thumbnail própria (1400x352). Usando a do Viral Analytics provisoriamente.
-    thumbnail_white: "/PLLTikTokBlack.webp",
-    thumbnail_black: "/PLLTikTokWhite.webp",
+    thumbnail_white: "/thumbnails/tiktok-shop-dark.webp",
+    thumbnail_black: "/thumbnails/tiktok-shop-light.webp",
     description: (
       <>
         <p>

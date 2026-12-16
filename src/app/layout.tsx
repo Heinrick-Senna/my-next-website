@@ -5,7 +5,7 @@ import "./globals.css";
 import { Layout } from '@/components/Layout';
 
 export const metadata: Metadata = {
-  title: "Marcelo Senna",
+  title: "Marcelo Senna | Desenvolvedor de Software",
   description: "Marcelo Senna personal's website. A software developer.",
 };
 
