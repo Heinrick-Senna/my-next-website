@@ -20,7 +20,7 @@ export default function Card({ data, onClick }: { data: IProjectCard; onClick?: 
       onClick={onClick}
       className="group relative flex flex-col gap-1 w-full text-left cursor-pointer transition-transform duration-300 hover:z-20 hover:scale-[1.15] focus-visible:z-20 focus-visible:scale-[1.15]"
     >
-      <span className="font-extrabold text-xl title-span">{data.name}</span>
+      <span className="font-extrabold text-xl tracking-[0.1em] title-span">{data.name}</span>
 
       {/* Moldura com a proporção original das thumbnails (1400x352) */}
       <div className="relative w-full aspect-[1400/352] overflow-hidden rounded-md bg-background">

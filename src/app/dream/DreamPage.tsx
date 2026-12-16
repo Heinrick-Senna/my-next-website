@@ -26,7 +26,7 @@ export default function DreamPage() {
                 <Home className="size-4" aria-hidden="true" />
                 Casa dos Sonhos
             </span>
-            <h1 className="text-balance text-center text-[3.375rem]/10 md:text-[4.25rem]/[3rem]">
+            <h1 className="tracking-[0.06em] text-balance text-center text-[3.375rem]/10 md:text-[4.25rem]/[3rem]">
                 Pote de Economias
             </h1>
             <p className="max-w-md text-pretty text-center leading-relaxed text-muted-foreground">
