@@ -19,6 +19,7 @@ body,
 body.light {
   --background: 255, 255, 255;
   --foreground: 23, 23, 23;
+  --card-shadow: 0, 0, 0;
 }
 
 body.light .thumb-black,
@@ -30,6 +31,7 @@ body .thumb-black {
   body:not(.dark, .light) {
     --background: 10, 10, 10;
     --foreground: 237, 237, 237;
+    --card-shadow: 255, 255, 255;
   }
 
   body .thumb-black {
@@ -44,6 +46,7 @@ body.dark .thumb-black {
 body.dark {
   --background: 10, 10, 10;
   --foreground: 237, 237, 237;
+  --card-shadow: 255, 255, 255;
 }
 
 body {
@@ -57,6 +60,11 @@ body {
   text-shadow: 50px 50px 10px currentColor;
   filter: blur(10px);
   transform: translateY(-8%);
+}
+
+/* Sombra dos cards: branca no tema escuro, preta no claro (5px 12px 16px -6px, alfa 0x2e) */
+.card-shadow {
+  box-shadow: 0.3125rem 0.75rem 1rem -0.375rem rgba(var(--card-shadow), 0.18);
 }
 
 /* Sombra deslocada, na cor do texto */

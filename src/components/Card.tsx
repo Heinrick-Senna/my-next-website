@@ -23,7 +23,7 @@ export default function Card({ data, onClick }: { data: IProjectCard; onClick?: 
       <span className="font-extrabold text-xl tracking-[0.1em] title-span">{data.name}</span>
 
       {/* Moldura com a proporção original das thumbnails (1400x352) */}
-      <div className="relative w-full aspect-[1400/352] overflow-hidden rounded-md bg-background">
+      <div className="relative w-full aspect-[1400/352] overflow-hidden rounded-md bg-background card-shadow">
         <Image
           src={data.thumbnail_white}
           fill
