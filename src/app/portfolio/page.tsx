@@ -53,7 +53,7 @@ const projects: IProjectCard[] = [
     projectTags: ["Node.js", "NestJS", "MySQL", "Docker"],
   },
   {
-    name: "Integrações de Ordens de Serviço BPO-B2B",
+    name: "Integrações de OS BPO-B2B",
     projectType: "Backend",
     thumbnail_white: "/thumbnails/integracoes-os-dark.webp",
     thumbnail_black: "/thumbnails/integracoes-os-light.webp",
