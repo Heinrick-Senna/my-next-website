@@ -58,7 +58,7 @@ body {
   transition: all 400ms;
   animation: filterDissipate 1.5s 100ms ease 1 forwards;
   text-shadow: 50px 50px 10px currentColor;
-  filter: blur(10px);
+  filter: blur(10px) var(--extra-filter, );
   transform: translateY(-8%);
 }
 
@@ -80,14 +80,14 @@ body {
 @keyframes filterDissipate {
   0% {
     text-shadow: 50px 50px 10px currentColor;
-    filter: blur(10px);
+    filter: blur(10px) var(--extra-filter, );
     transform: translateY(-8%);
   }
 
   100% {
     transform: translateY(0);
     text-shadow: none;
-    filter: blur(0);
+    filter: blur(0) var(--extra-filter, );
   }
 }
 
