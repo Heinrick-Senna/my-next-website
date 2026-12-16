@@ -1,4 +1,7 @@
+"use client";
+
 import { ReactElement } from "react";
+import { motion, type Variants } from "framer-motion";
 import Image from "next/image";
 import WetGlass from "./WetGlass";
 
@@ -13,12 +16,29 @@ export interface IProjectCard {
 
 const THUMB_SIZES = "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw";
 
+const tagsContainer: Variants = {
+  rest: { transition: { staggerChildren: 0.05, staggerDirection: -1 } },
+  hover: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
+};
+
+const tagItem: Variants = {
+  rest: { opacity: 0, y: 10, scale: 0.9 },
+  hover: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 400, damping: 25 } },
+};
+
 export default function Card({ data, onClick }: { data: IProjectCard; onClick?: () => void }) {
   return (
-    <button
+    <motion.button
       type="button"
       onClick={onClick}
-      className="group relative flex flex-col gap-1 w-full text-left cursor-pointer transition-transform duration-300 hover:z-20 hover:scale-[1.15] focus-visible:z-20 focus-visible:scale-[1.15]"
+      initial="rest"
+      whileHover="hover"
+      whileFocus="hover"
+      whileTap={{ scale: 0.97 }}
+      animate="rest"
+      variants={{ rest: { scale: 1, zIndex: 0 }, hover: { scale: 1.15, zIndex: 20 } }}
+      transition={{ type: "spring", stiffness: 260, damping: 22 }}
+      className="group relative flex flex-col gap-1 w-full text-left cursor-pointer focus-visible:outline-none"
     >
       <span className="font-extrabold text-xl tracking-[0.1em] title-span">{data.name}</span>
 
@@ -42,14 +62,19 @@ export default function Card({ data, onClick }: { data: IProjectCard; onClick?: 
         <WetGlass />
 
         {/* Tags: aparecem apenas no hover/foco */}
-        <div className="absolute inset-0 flex flex-wrap content-end gap-2 p-2 text-xs font-bold bg-gradient-to-t from-black/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+        <motion.div
+          variants={{ rest: { opacity: 0 }, hover: { opacity: 1 } }}
+          className="absolute inset-0 flex flex-wrap content-end gap-2 p-2 text-xs font-bold bg-gradient-to-t from-black/70 to-transparent"
+        >
+          <motion.div variants={tagsContainer} className="contents">
           {data.projectTags.slice(0, 4).map((tag, i) => (
-            <span key={i} className="bg-foreground text-background px-2 py-1 rounded-md">
+            <motion.span key={i} variants={tagItem} className="bg-foreground text-background px-2 py-1 rounded-md">
               {tag}
-            </span>
+            </motion.span>
           ))}
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
-    </button>
+    </motion.button>
   );
 }

@@ -1,3 +1,6 @@
+'use client';
+
+import { motion } from 'framer-motion';
 import { MdEmail } from "react-icons/md";
 import { IoLogoWhatsapp } from "react-icons/io";
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
@@ -17,12 +20,23 @@ export default function SocialLinks({ variant, className = '' }: { variant: Vari
     const links = variant === 'header' ? LINKS.filter((link) => link.inHeader) : LINKS;
 
     return (
-        <ul className={`flex flex-wrap items-center select-none ${variant === 'header' ? 'gap-1' : 'justify-center gap-x-6 gap-y-3'} ${className}`}>
+        <motion.ul
+            initial="hidden"
+            animate="show"
+            whileInView="show"
+            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.3 } } }}
+            className={`flex flex-wrap items-center select-none ${variant === 'header' ? 'gap-1' : 'justify-center gap-x-6 gap-y-3'} ${className}`}>
             {links.map(({ label, href, Icon }) => {
                 const external = href.startsWith('http');
                 return (
-                    <li key={label}>
-                        <a
+                    <motion.li
+                        key={label}
+                        variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
+                    >
+                        <motion.a
+                            whileHover={{ y: -3, scale: 1.12 }}
+                            whileTap={{ scale: 0.9 }}
+                            transition={{ type: 'spring', stiffness: 400, damping: 18 }}
                             href={href}
                             target={external ? '_blank' : undefined}
                             rel={external ? 'noopener noreferrer' : undefined}
@@ -35,10 +49,10 @@ export default function SocialLinks({ variant, className = '' }: { variant: Vari
                         >
                             <Icon size={variant === 'header' ? 20 : 18} aria-hidden />
                             <span className={variant === 'header' ? 'sr-only' : ''}>{label}</span>
-                        </a>
-                    </li>
+                        </motion.a>
+                    </motion.li>
                 );
             })}
-        </ul>
+        </motion.ul>
     );
 }

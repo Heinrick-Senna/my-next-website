@@ -2,6 +2,7 @@
 
 import './MenuList.css'
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 
 const LINKS = [
@@ -20,7 +21,7 @@ export default function MenuList() {
                 {LINKS.map(({ href, label }) => {
                     const active = pathname === href || pathname.startsWith(`${href}/`);
                     return (
-                        <li key={href}>
+                        <motion.li key={href} whileHover={{ y: -2 }} whileTap={{ scale: 0.93 }} transition={{ type: 'spring', stiffness: 400, damping: 20 }}>
                             <Link
                                 href={href}
                                 prefetch={true}
@@ -29,7 +30,7 @@ export default function MenuList() {
                             >
                                 <span>{label}</span>
                             </Link>
-                        </li>
+                        </motion.li>
                     );
                 })}
             </ul>

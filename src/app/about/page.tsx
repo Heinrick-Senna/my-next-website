@@ -3,6 +3,7 @@
 import { Slabo_27px } from "next/font/google";
 import Link from "next/link";
 import { IoClose } from "react-icons/io5";
+import * as motion from "framer-motion/client";
 
 const slabo27px = Slabo_27px({
     weight: '400',
@@ -15,9 +16,11 @@ export default function About() {
         <>
             <h2 className="tracking-[0.06em] flex justify-between items-center w-full text-[2.5rem]/9 sm:text-[3.375rem]/10 dissipate-animation">
                 Marcelo H R Senna - Desenvolvedor de software
-                <Link href={'/'} className="cursor-pointer">
-                    <IoClose size={24} />
-                </Link>
+                <motion.div whileHover={{ rotate: 90, scale: 1.2 }} whileTap={{ scale: 0.85 }} transition={{ type: "spring", stiffness: 300, damping: 15 }}>
+                    <Link href={'/'} className="cursor-pointer block" aria-label="Fechar">
+                        <IoClose size={24} />
+                    </Link>
+                </motion.div>
             </h2>
             <div className={`flex flex-col gap-5 about-in text-xl indent-4 ${slabo27px.className}`}>
                 <p>

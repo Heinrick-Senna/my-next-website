@@ -2,6 +2,7 @@
 
 import Card, { IProjectCard } from "@/components/Card";
 import { useState } from "react";
+import { motion } from "framer-motion";
 import CardDialog from "@/components/CardDialog";
 
 const projects: IProjectCard[] = [
@@ -504,16 +505,42 @@ export default function Portfolio() {
 
           return (
             <section key={section} className="flex flex-col gap-3">
-              <h2 className="tracking-[0.06em] text-[3.375rem]/10 border-b-2 border-current pb-2">{section}</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
+              <motion.h2
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                className="tracking-[0.06em] text-[3.375rem]/10 pb-2 relative"
+              >
+                {section}
+                <motion.span
+                  aria-hidden
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
+                  className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-current"
+                />
+              </motion.h2>
+              <motion.div
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, margin: "-80px" }}
+                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8"
+              >
                 {sectionProjects.map((project) => (
-                  <Card
+                  <motion.div
                     key={project.name}
-                    data={project}
-                    onClick={() => setSelectedProject(project)}
-                  />
+                    variants={{
+                      hidden: { opacity: 0, y: 40 },
+                      show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+                    }}
+                  >
+                    <Card data={project} onClick={() => setSelectedProject(project)} />
+                  </motion.div>
                 ))}
-              </div>
+              </motion.div>
             </section>
           );
         })}
