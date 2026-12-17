@@ -20,9 +20,11 @@ const kaigo = localFont({
   display: 'swap',
 })
 
+// data-overlayscrollbars-initialize (aqui e no <body>, em Layout.tsx) esconde a scrollbar
+// nativa desde o primeiro render, antes de o JS iniciar a overlay: evita o salto de layout.
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-br" className={`${robotoMono.className} ${kaigo.variable}`}>
+    <html lang="pt-br" className={`${robotoMono.className} ${kaigo.variable}`} data-overlayscrollbars-initialize="">
       <Layout>
         {children}
       </Layout>

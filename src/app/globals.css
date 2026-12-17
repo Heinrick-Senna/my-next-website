@@ -13,12 +13,19 @@
 
 html {
   overflow-x: hidden;
-  /* Scrollbar nativa escondida: usamos a overlay (OverlayScrollbar) */
-  scrollbar-width: none;
 }
 
-html::-webkit-scrollbar {
-  display: none;
+/* Cores da scrollbar overlay (overlayscrollbars) seguem o tema */
+body .os-scrollbar.os-theme-dark {
+  --os-size: 12px;
+  --os-padding-perpendicular: 2px;
+  --os-track-bg: transparent;
+  --os-track-bg-hover: transparent;
+  --os-track-bg-active: transparent;
+  --os-handle-bg: rgba(var(--foreground), 0.5);
+  --os-handle-bg-hover: rgba(var(--foreground), 0.7);
+  --os-handle-bg-active: rgba(var(--foreground), 0.85);
+  z-index: 100;
 }
 
 body,
@@ -124,3 +131,23 @@ body {
   animation: dialogShow 350ms ease-out forwards;
 }
 
+
+/* Home sem rolagem: o título encolhe conforme a altura da janela (dvh) e o main
+   perde o respiro extra, para o conteúdo caber em janelas baixas. */
+.home-title {
+  --size: min(5rem, 13dvh);
+  font-size: var(--size);
+  line-height: calc(var(--size) * 0.8);
+}
+
+@media (min-width: 640px) {
+  .home-title {
+    --size: min(8rem, 16dvh, 9vw);
+    line-height: calc(var(--size) * 0.75);
+  }
+}
+
+main:has(.home-page) {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
