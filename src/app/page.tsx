@@ -26,7 +26,7 @@ export default function Home() {
       >
         Marcelo HR Senna
       </ParallaxTitle>
-      <p className='max-w-xl text-base sm:text-xl font-semibold about-in'>
+      <p className='max-w-xl text-sm sm:text-xl font-semibold about-in'>
         Desenvolvedor de software que faz sistemas conversarem.
       </p>
       <motion.div

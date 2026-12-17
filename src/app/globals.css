@@ -135,7 +135,7 @@ body {
 /* Home sem rolagem: o título encolhe conforme a altura da janela (dvh) e o main
    perde o respiro extra, para o conteúdo caber em janelas baixas. */
 .home-title {
-  --size: min(5rem, 13dvh);
+  --size: min(6rem, 14dvh);
   font-size: var(--size);
   line-height: calc(var(--size) * 0.8);
 }
